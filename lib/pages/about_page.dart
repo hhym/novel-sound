@@ -36,7 +36,6 @@ class AboutPage extends StatelessWidget {
   /// Bundled WeChat reward code (赞赏码), shown large in a dialog from the
   /// support card. Copied from .github/wechat.png, the same image the repo's
   /// FUNDING.yml points at.
-  static const _wechatRewardAsset = 'assets/images/wechat_reward.png';
 
   /// Pixel width of the bundled logo (assets/images/app_logo.webp). The logo
   /// is displayed at 80dp, so it only needs re-decoding above 4× DPI; clamping
@@ -135,15 +134,8 @@ class AboutPage extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              ClipRRect(
-                borderRadius: BorderRadius.circular(8),
-                child: Image.asset(
-                  _wechatRewardAsset,
-                  width: 240,
-                  height: 240,
-                  fit: BoxFit.contain,
-                ),
-              ),
+              // 精减版不再打包赞赏码图片，仅保留文字提示。
+              const SizedBox.shrink(),
               const SizedBox(height: 12),
               Text(
                 '微信扫一扫，赞赏作者',

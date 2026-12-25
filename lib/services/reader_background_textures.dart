@@ -30,33 +30,22 @@ class ReaderBackgroundTextures {
     '灰色雾霭.png': '灰色雾霭.webp',
     '秋山书意-日间.png': '秋山书意-日间.webp',
     '秋山书意-夜间.png': '秋山书意-夜间.webp',
+    '羊皮纸2.jpg': '羊皮纸2.webp',
+    '护眼漫绿.jpg': '护眼漫绿.webp',
   };
 
+  // 精减版只保留 6 张常用纸张/背景纹理。
   static const all = <ReaderBackgroundTexture>[
-    ReaderBackgroundTexture(fileName: '羊皮纸1.jpg', label: '羊皮纸 1'),
-    ReaderBackgroundTexture(fileName: '羊皮纸2.jpg', label: '羊皮纸 2'),
-    ReaderBackgroundTexture(fileName: '羊皮纸3.jpg', label: '羊皮纸 3'),
-    ReaderBackgroundTexture(fileName: '羊皮纸4.jpg', label: '羊皮纸 4'),
-    ReaderBackgroundTexture(fileName: '新羊皮纸.jpg', label: '新羊皮纸'),
-    ReaderBackgroundTexture(fileName: '护眼漫绿.jpg', label: '护眼漫绿'),
-    ReaderBackgroundTexture(fileName: '山水画.jpg', label: '山水画'),
-    ReaderBackgroundTexture(fileName: '竹影之韵.webp', label: '竹影之韵'),
+    ReaderBackgroundTexture(fileName: '羊皮纸2.webp', label: '羊皮纸'),
+    ReaderBackgroundTexture(fileName: '护眼漫绿.webp', label: '护眼漫绿'),
     ReaderBackgroundTexture(fileName: '秋山书意-日间.webp', label: '秋山日间'),
     ReaderBackgroundTexture(fileName: '暖色渐变.webp', label: '暖色渐变'),
-    ReaderBackgroundTexture(fileName: '清新时光.jpg', label: '清新时光'),
-    ReaderBackgroundTexture(fileName: '午后沙滩.jpg', label: '午后沙滩'),
-    ReaderBackgroundTexture(fileName: '明媚倾城.jpg', label: '明媚倾城'),
-    ReaderBackgroundTexture(fileName: '山水墨影.jpg', label: '山水墨影'),
     ReaderBackgroundTexture(fileName: '灰色雾霭.webp', label: '灰色雾霭'),
-    ReaderBackgroundTexture(fileName: '起点读书.jpg', label: '浅暖纸纹'),
-    ReaderBackgroundTexture(fileName: '边彩画布.jpg', label: '边彩画布'),
     ReaderBackgroundTexture(
       fileName: '秋山书意-夜间.webp',
       label: '秋山夜间',
       isDark: true,
     ),
-    ReaderBackgroundTexture(fileName: '宁静夜色.jpg', label: '宁静夜色', isDark: true),
-    ReaderBackgroundTexture(fileName: '深宫魅影.jpg', label: '深宫魅影', isDark: true),
   ];
 
   static final Map<String, ReaderBackgroundTexture> _byFileName = {

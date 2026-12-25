@@ -482,7 +482,7 @@ class ReaderStyleStore extends ChangeNotifier {
         'paddingTop': 6,
         'paddingBottom': 6,
         'bgType': 1,
-        'bgStr': '山水画.jpg',
+        'bgStr': '羊皮纸2.webp',
         'bgTypeNight': 0,
         'bgStrNight': '#000000',
         'bgTypeEInk': 0,

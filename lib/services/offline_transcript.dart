@@ -7,7 +7,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/audio_extra.dart';
 import 'audio_download_store.dart';
-import 'desktop_platform.dart';
 import 'platform_channel.dart';
 
 class RecognizedTranscript extends SubtitleTrack {
