@@ -338,7 +338,8 @@ const int _maxFilteredVideoPages = 3;
 /// and feed before the first await, so switching tabs can never redirect a
 /// late response into a different tab's cache.
 class HomeNotifier extends Notifier<HomeState> {
-  static const tabs = ['全部', '小说', '短剧', '漫剧', '漫画', '听书', '短篇', '视频'];
+  // 精减版仅保留阅读与听书：去掉短剧/漫剧/漫画/视频频道。
+  static const tabs = ['全部', '小说', '听书', '短篇'];
   static const tabKinds = {
     '小说': 'book',
     '短剧': 'video',
