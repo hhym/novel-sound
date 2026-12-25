@@ -48,8 +48,8 @@ class RecognizedTranscript extends SubtitleTrack {
 
 class OfflineTranscript {
   // Match the packaged native library, including 32-bit apps on 64-bit devices.
-  static bool isSupported({Abi? abi}) =>
-      isAndroidPlatform && (abi ?? Abi.current()) != Abi.androidArm;
+  // 精减版不打包 vosk 离线识别内核（省 9.6 MB），该能力整体关闭。
+  static bool isSupported({Abi? abi}) => false;
 
   static const _channel = AppMethodChannel('fqapp/offline_transcript');
   static const _autoKey = 'audio_auto_transcript_v1';
