@@ -28,7 +28,8 @@ class DramaFeaturePreferences {
   static bool allowsLabel(String label) => visible || !isDramaLabel(label);
 
   /// 用户偏好，仅用于设置和持久化。
-  final ValueNotifier<bool> enabled = ValueNotifier(true);
+  // 精减版：短剧/漫剧整块关闭，设置项也不再提供打开入口。
+  final ValueNotifier<bool> enabled = ValueNotifier(false);
   final _visibility = ValueNotifier(!einkModeNotifier.value);
 
   void _updateVisibility() {
@@ -36,7 +37,8 @@ class DramaFeaturePreferences {
   }
 
   void load(SharedPreferences preferences) {
-    enabled.value = preferences.get(_key) != false;
+    // 精减版忽略历史偏好，恒定关闭。
+    enabled.value = false;
   }
 
   Future<void> setEnabled(bool value) async {

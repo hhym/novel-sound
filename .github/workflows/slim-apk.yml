@@ -1,0 +1,88 @@
+name: Slim APK (read + listen)
+
+# 什锦铺精减版（只保留阅读/听书）的专用出包流程：
+# 不编译 bytevc2 短剧转码器、不编译 WASM 插件宿主，
+# 用 FQAPP_COEXIST 打出「什锦铺·改」共存包（com.fqapp.fqapp.mod）。
+# fork 没有官方签名 secret，产物为未签名 APK，下载后需本地 apksigner 补签。
+
+on:
+  workflow_dispatch:
+    inputs:
+      abi:
+        description: '目标 ABI'
+        type: choice
+        options: [arm64-v8a, armeabi-v7a, both]
+        default: arm64-v8a
+
+env:
+  FLUTTER_VERSION: '3.50.0'
+  NDK_VERSION: '28.2.13676358'
+  CMAKE_VERSION: '3.22.1'
+  FQAPP_COEXIST: '1'
+  GRADLE_OPTS: '-Dorg.gradle.jvmargs="-Xmx2048m -XX:MaxMetaspaceSize=768m" -Dorg.gradle.workers.max=2 -Dorg.gradle.daemon=false'
+  CMAKE_BUILD_PARALLEL_LEVEL: '2'
+
+jobs:
+  apk:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: app
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: false
+          pub-cache: true
+
+      - name: Install the pinned NDK and CMake
+        run: |
+          sdkmanager_bin="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          "$sdkmanager_bin" --licenses < <(yes) > /dev/null
+          missing=()
+          [ -d "$ANDROID_HOME/ndk/$NDK_VERSION" ] || missing+=("ndk;$NDK_VERSION")
+          [ -d "$ANDROID_HOME/cmake/$CMAKE_VERSION" ] || missing+=("cmake;$CMAKE_VERSION")
+          [ "${#missing[@]}" -gt 0 ] && "$sdkmanager_bin" "${missing[@]}" || true
+          printf 'ANDROID_NDK_HOME=%s/ndk/%s\n' "$ANDROID_HOME" "$NDK_VERSION" >> "$GITHUB_ENV"
+          flutter config --android-sdk "$ANDROID_HOME" --no-analytics
+
+      - name: Resolve Dart packages
+        run: flutter pub get --enforce-lockfile
+
+      - name: Stage checked-in Rust core binaries
+        run: node scripts/prepare_core.cjs --stage-android
+
+      - name: Compile slim release APK
+        run: |
+          targets="android-arm64"
+          [ "${{ inputs.abi }}" = "armeabi-v7a" ] && targets="android-arm"
+          [ "${{ inputs.abi }}" = "both" ] && targets="android-arm,android-arm64"
+          flutter build apk --release --target-platform "$targets" --split-per-abi \
+            --dart-define="FQAPP_BUILD_CHANNEL=ci" \
+            --dart-define="FQAPP_BUILD_SHA=$GITHUB_SHA" \
+            --dart-define="FQAPP_VPS_HMAC_SECRET="
+
+      - name: List outputs
+        run: ls -lh build/app/outputs/flutter-apk/ || true
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: slim-apk-${{ github.run_number }}
+          path: app/build/app/outputs/flutter-apk/*.apk
+          if-no-files-found: error
