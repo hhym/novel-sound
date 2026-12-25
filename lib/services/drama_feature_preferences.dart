@@ -30,10 +30,13 @@ class DramaFeaturePreferences {
   /// 用户偏好，仅用于设置和持久化。
   // 精减版：短剧/漫剧整块关闭，设置项也不再提供打开入口。
   final ValueNotifier<bool> enabled = ValueNotifier(false);
-  final _visibility = ValueNotifier(!einkModeNotifier.value);
+  // 精减版：初值必须为 false，否则首帧会先亮出短剧 tab（enabled 已是 false，
+  // 后续 _updateVisibility 因值未变不会通知）。
+  final _visibility = ValueNotifier(false);
 
   void _updateVisibility() {
-    _visibility.value = enabled.value && !einkModeNotifier.value;
+    // 精减版恒定关闭，墨水屏开关不再参与。
+    _visibility.value = false;
   }
 
   void load(SharedPreferences preferences) {

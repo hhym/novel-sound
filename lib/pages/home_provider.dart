@@ -338,8 +338,9 @@ const int _maxFilteredVideoPages = 3;
 /// and feed before the first await, so switching tabs can never redirect a
 /// late response into a different tab's cache.
 class HomeNotifier extends Notifier<HomeState> {
-  // 精减版仅保留阅读与听书：去掉短剧/漫剧/漫画/视频频道。
-  static const tabs = ['全部', '小说', '听书', '短篇'];
+  // 下标必须与顶栏 [] 的七分类一一对齐；短剧/漫剧靠
+  // DramaFeaturePreferences 隐藏，不从这张表里删，否则漫画/听书会串台。
+  static const tabs = ['全部', '小说', '短剧', '漫剧', '漫画', '听书', '短篇', '视频'];
   static const tabKinds = {
     '小说': 'book',
     '短剧': 'video',

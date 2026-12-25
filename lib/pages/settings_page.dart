@@ -408,16 +408,15 @@ class _SettingsPageState extends State<SettingsPage> {
                 ),
               ],
             ),
-            if (!isLinuxDesktop)
+            // 精减版没有短剧，整块设置分区连同「短剧功能」开关一起隐藏。
+            if (!isLinuxDesktop && dramaVisible)
               SettingsCategorySection(
                 title: '短剧播放',
                 items: [
                   _dramaFeatureItem(),
-                  if (dramaVisible) ...[
-                    if (!isMediaDesktop) _playerLayoutItem(),
-                    _muteWhenColdStartItem(),
-                    if (!isMediaDesktop) _videoDecoderItem(),
-                  ],
+                  if (!isMediaDesktop) _playerLayoutItem(),
+                  _muteWhenColdStartItem(),
+                  if (!isMediaDesktop) _videoDecoderItem(),
                 ],
               ),
           ];
