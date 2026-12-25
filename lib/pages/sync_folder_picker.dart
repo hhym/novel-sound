@@ -235,7 +235,7 @@ class _SyncFolderPickerState extends State<SyncFolderPicker> {
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
               child: Text(
-                '如果这里是网盘根目录，建议新建或选择独立的可写文件夹，例如「什锦铺」。',
+                '如果这里是网盘根目录，建议新建或选择独立的可写文件夹，例如「愛讀書」。',
                 style: Theme.of(context).textTheme.bodySmall,
               ),
             ),

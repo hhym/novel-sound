@@ -125,7 +125,7 @@ class _DesktopWindowBarState extends State<DesktopWindowBar> {
                         child: Text(
                           cleanPlayer.title.trim().isNotEmpty
                               ? cleanPlayer.title
-                              : '什锦铺',
+                              : '愛讀書',
                           key: const Key('desktop-player-clean-title'),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -185,7 +185,7 @@ class _DesktopWindowBarState extends State<DesktopWindowBar> {
               ),
               const SizedBox(width: 8),
               Text(
-                '什锦铺',
+                '愛讀書',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
