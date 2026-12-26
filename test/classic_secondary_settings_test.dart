@@ -475,7 +475,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.widgetWithText(SettingsCategoryRow, '关于'));
       await tester.pumpAndSettle();
-      expect(find.text('什锦铺'), findsOneWidget);
+      expect(find.text('爱阅读'), findsOneWidget);
       expect(find.byType(SettingsScaffold), findsOneWidget);
       expect(find.byTooltip('返回'), findsNothing);
 

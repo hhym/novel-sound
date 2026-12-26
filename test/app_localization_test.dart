@@ -180,7 +180,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('语言设置'), findsOneWidget);
-      expect(find.textContaining('什锦铺'), findsOneWidget);
+      expect(find.textContaining('爱阅读'), findsOneWidget);
 
       await tester.tap(find.byKey(const ValueKey('locale-option-en')));
       await tester.pumpAndSettle();
@@ -199,7 +199,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('语言设置'), findsOneWidget);
-      expect(find.textContaining('什锦铺'), findsOneWidget);
+      expect(find.textContaining('爱阅读'), findsOneWidget);
     });
   });
 }

@@ -49,7 +49,7 @@ void main() {
     expect(desktopTab.value, 3);
     await t.pumpWidget(const SizedBox.shrink());
   });
-  testWidgets('frame title is 什锦铺; global search hides on the drama tab', (
+  testWidgets('frame title is 爱阅读; global search hides on the drama tab', (
     tester,
   ) async {
     await tester.pumpWidget(
@@ -57,7 +57,7 @@ void main() {
     );
     await tester.pump();
 
-    expect(find.text('什锦铺'), findsOneWidget);
+    expect(find.text('爱阅读'), findsOneWidget);
     expect(find.text('番茄小铺'), findsNothing);
     expect(find.byKey(const Key('desktop-search')), findsOneWidget);
 
@@ -65,7 +65,7 @@ void main() {
     desktopTab.value = 1;
     await tester.pump();
     expect(find.byKey(const Key('desktop-search')), findsNothing);
-    expect(find.text('什锦铺'), findsOneWidget);
+    expect(find.text('爱阅读'), findsOneWidget);
 
     // 切回其它分区，全局搜索恢复。
     desktopTab.value = 0;

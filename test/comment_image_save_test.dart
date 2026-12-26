@@ -46,7 +46,7 @@ class _FakeGallerySink implements ImageGallerySink {
     if (error != null) throw error!;
     calls.add((fileName: fileName, bytes: bytes, format: format));
     return SavedImageResult(
-      path: '/storage/emulated/0/Pictures/什锦铺/$fileName',
+      path: '/storage/emulated/0/Pictures/爱阅读/$fileName',
       isPublic: isPublic,
       format: format,
       uri: 'content://media/external/images/media/42',
@@ -261,7 +261,7 @@ void main() {
         messenger.setMockMethodCallHandler(channel, (call) async {
           received = call;
           return <String, dynamic>{
-            'path': '/storage/emulated/0/Pictures/什锦铺/test.png',
+            'path': '/storage/emulated/0/Pictures/爱阅读/test.png',
             'uri': 'content://media/external/images/media/99',
             'public': true,
           };

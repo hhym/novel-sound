@@ -125,7 +125,7 @@ Widget _host(AppLockService service, {Key? key}) => MaterialApp(
 class _ContentPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('什锦铺')),
+    appBar: AppBar(title: const Text('爱阅读')),
     body: ListView(
       padding: const EdgeInsets.all(20),
       children: [
