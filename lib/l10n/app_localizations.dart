@@ -125,7 +125,7 @@ class AppLocalizations {
   String get actionBack => lookup('actionBack');
 
   static const Map<String, String> _zhMessages = <String, String>{
-    'appTitle': '什锦铺',
+    'appTitle': '爱阅读',
     'navHome': '首页',
     'navDrama': '短剧',
     'navBookshelf': '书架',

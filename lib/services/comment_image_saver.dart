@@ -76,9 +76,9 @@ abstract class ImageGallerySink {
 }
 
 /// Saves image bytes through `fqapp/downloads` (`saveImage`):
-/// - Android 10+: `MediaStore.Images` (`Pictures/什锦铺`), visible directly in
+/// - Android 10+: `MediaStore.Images` (`Pictures/爱阅读`), visible directly in
 ///   the system photo gallery without storage permissions.
-/// - Android <= 9: public `Pictures/什锦铺` + `MediaScannerConnection` when
+/// - Android <= 9: public `Pictures/爱阅读` + `MediaScannerConnection` when
 ///   write permission is granted, otherwise app-private external Pictures dir.
 /// - Windows / macOS / Linux: native Save As dialog via `file_selector`.
 /// - iOS: system share/save sheet via `fqapp/ios_files`.

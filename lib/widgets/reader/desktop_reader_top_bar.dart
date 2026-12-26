@@ -169,7 +169,7 @@ class DesktopReaderTopBar extends StatelessWidget {
 
   Widget _title() {
     final title = Text(
-      chrome.title.trim().isNotEmpty ? chrome.title : '什锦铺',
+      chrome.title.trim().isNotEmpty ? chrome.title : '爱阅读',
       key: const Key('desktop-reader-title'),
       maxLines: 1,
       overflow: TextOverflow.ellipsis,

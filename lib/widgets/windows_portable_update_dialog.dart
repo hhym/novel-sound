@@ -176,7 +176,7 @@ class _UpdateDialogState extends State<WindowsUpdateDialog> {
     );
     final target = result?.target;
     return [
-      '什锦铺 Windows 便携版更新诊断',
+      '爱阅读 Windows 便携版更新诊断',
       '当前版本：$current',
       if (target != null && _target.hasMatch(target)) '发布版本：$target',
       if (code != null) ...[
