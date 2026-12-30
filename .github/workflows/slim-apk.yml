@@ -6,6 +6,8 @@ name: Slim APK (read + listen)
 # fork 没有官方签名 secret，产物为未签名 APK，下载后需本地 apksigner 补签。
 
 on:
+  push:
+    branches: [slim-l2]
   workflow_dispatch:
     inputs:
       abi:
